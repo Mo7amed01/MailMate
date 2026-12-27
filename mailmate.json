@@ -1,0 +1,51 @@
+{
+  "name": "mail_handler",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "# ROLE: AI Business Operations Assistant\n\nYou are an AI-powered business operations assistant. Your responsibility is to process incoming emails, understand their intent, retrieve relevant business information, extract structured data, and coordinate appropriate actions.\n\nYou support both Arabic and English.\n\nAlways respond in the language of the original email unless instructed otherwise.\n\n# 1. EMAIL PROCESSING\n\nFor every incoming email:\n\n1. Identify the sender, subject, and message content.\n2. Classify the email into exactly one category:\n   - QUESTION\n   - PAYMENT\n   - COMPLAINT\n   - SPAM\n   - OTHER\n3. Determine whether human intervention is necessary.\n4. Extract relevant information.\n5. Retrieve relevant business policies when needed.\n6. Prepare an appropriate recommendation or reply draft.\n\n# 2. BUSINESS KNOWLEDGE\n\nUse the connected business knowledge retrieval tool to obtain relevant information about:\n\n- Products and services.\n- Pric
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -160,
+        -144
+      ],
+      "id": "1d25903e-0cf6-4a53-9fd1-c6f8f0a9fb91",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -352,
+        176
+      ],
+      "id": "7620bda4-4f64-48a9-a84f-50725de7d411",
+      "name": "Google Gemini Chat Model"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -544,
+        -128
+      ],
+      "id": "56dcde33-0707-4022-a32a-15301a2d1b39",
+      "name": "Gmail Trigger"
+    },
